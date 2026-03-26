@@ -34,3 +34,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Added missing entries for security
+.env
+.env.local
+.firebase/
+firebase-debug.log
+firestore-debug.log

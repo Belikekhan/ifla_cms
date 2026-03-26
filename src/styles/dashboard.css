@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Global Page Container */
+  .dashboard-page {
+    @apply p-8 xl:p-10 w-full animate-fade-in;
+  }
+
+  /* Global Typography */
+  .heading-primary {
+    @apply text-3xl font-bold tracking-tight text-white flex flex-col gap-1;
+  }
+  .heading-secondary {
+    @apply text-2xl font-bold text-white tracking-tight;
+  }
+  .text-muted {
+    @apply text-slate-400 text-sm;
+  }
+
+  /* Universal Card Style */
+  .saas-card {
+    @apply bg-slate-800/40 backdrop-blur-md border border-slate-700/50 rounded-2xl shadow-xl shadow-black/20 transition-all duration-300;
+  }
+  .saas-card-hover {
+    @apply hover:-translate-y-1 hover:shadow-indigo-500/10 hover:border-slate-600/50;
+  }
+
+  /* Form Inputs Global Style */
+  .saas-input {
+    @apply w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-200 shadow-inner;
+  }
+  .saas-label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl px-5 py-2.5 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center bg-transparent hover:bg-red-500/10 text-red-500 hover:text-red-400 font-medium border border-red-500/20 hover:border-red-500/30 rounded-lg px-3 py-1.5 transition-all duration-200 active:scale-95;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center bg-transparent hover:bg-slate-700/50 text-slate-300 hover:text-white font-medium rounded-xl px-5 py-2.5 transition-all duration-200 active:scale-95;
+  }
+  .btn-icon {
+    @apply p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700/50 transition-colors duration-200 active:scale-95;
+  }
+
+  /* Tables */
+  .saas-table-container {
+    @apply w-full overflow-x-auto rounded-2xl border border-slate-700/50 bg-slate-800/30 shadow-xl shadow-black/20;
+  }
+  .saas-table {
+    @apply w-full text-left border-collapse;
+  }
+  .saas-th {
+    @apply px-6 py-4 border-b border-slate-700/50 bg-slate-800/80 text-xs font-semibold uppercase tracking-widest text-slate-400 backdrop-blur-sm;
+  }
+  .saas-tr {
+    @apply border-b border-slate-700/50 hover:bg-slate-700/30 transition-colors duration-200;
+  }
+  .saas-td {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-slate-300;
+  }
+
+  /* Badges */
+  .badge-emerald {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  }
+  .badge-amber {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20;
+  }
+  .badge-red {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20;
+  }
+  .badge-indigo {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20;
+  }
+  .badge-cyan {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20;
+  }
+
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .animate-slide-down {
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered Delay Utilities */
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Custom Scrollbar for Dashboard */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700/50 rounded-full hover:bg-slate-600/80 transition-colors;
+}
